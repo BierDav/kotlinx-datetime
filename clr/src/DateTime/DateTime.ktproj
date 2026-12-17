@@ -18,6 +18,13 @@
 
   <ItemGroup>
     <_ClrReplaced Include="$(_Core)common/src/serializers/DateTimeUnitSerializers.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/format/LocalDateFormat.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/format/LocalTimeFormat.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/format/DateTimeFormat.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/format/DateTimeFormatBuilder.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/format/UtcOffsetFormat.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/format/DateTimeComponents.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/format/YearMonthFormat.kt" />
     <KotlinCompile Include="$(_Core)common/src/**/*.kt" Exclude="@(_ClrReplaced)" /><!-- commonClr/ and clrMain/ come from the SDK default glob. -->
     <!-- Tzfile.kt (TZif parser, unused: rules come from TimeZoneInfo) has local inline functions, which kotc rejects. -->
     <KotlinCompile Include="$(_Core)commonKotlin/src/**/*.kt" Exclude="$(_Core)commonKotlin/src/internal/Platform.kt;$(_Core)commonKotlin/src/internal/Tzfile.kt" />
