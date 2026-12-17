@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <_ClrReplaced Include="$(_Core)common/src/serializers/DateTimeUnitSerializers.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/OverloadMarker.kt" />
     <_ClrReplaced Include="$(_Core)common/src/format/LocalDateFormat.kt" />
     <_ClrReplaced Include="$(_Core)common/src/format/LocalTimeFormat.kt" />
     <_ClrReplaced Include="$(_Core)common/src/format/DateTimeFormat.kt" />

@@ -56,3 +56,16 @@ consumer fills in the default. Likely repro: library `class M private constructo
 internal val I = M() } }; fun f(m: M = M.I) {}`, consumer calls `f()`. Not worked around yet; candidate workaround:
 in the smoke test avoid `toInstant(tz)` / `atStartOfDayIn(tz)` with the default, or make the companion public in a
 commonClr copy of OverloadMarker.kt.
+
+Update (14:56): worked around that too — `clr/src/DateTime/commonClr/kotlin/OverloadMarker.kt` is a copy with the
+companion and `INSTANCE` public (the class stays deprecated at ERROR level and its constructor private). The smoke
+test now builds and runs locally: 25 checks ok, **1 FAIL**:
+
+```
+FAIL parse ISO -> threw System.InvalidProgramException: Common Language Runtime detected an invalid program.
+(expected 2026-12-17T14:30:05)
+```
+
+That is DotKt emitting invalid IL somewhere in the format/parser path (`LocalDateTime.parse`); not reduced yet.
+Next: set `DOTNET_EnableEventPipe`/run under `ilverify` on DotKtX.Kotlinx.DateTime.dll to find the method, then
+reduce. CI on this push (workflow clr.yml) is the confirmation; it will fail on the smoke step for this reason.
