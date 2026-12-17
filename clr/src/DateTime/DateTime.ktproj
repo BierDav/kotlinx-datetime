@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <_ClrReplaced Include="$(_Core)common/src/serializers/DateTimeUnitSerializers.kt" />
-    <KotlinCompile Include="$(_Core)common/src/**/*.kt;commonClr/kotlin/**/*.kt" Exclude="@(_ClrReplaced)" />
+    <KotlinCompile Include="$(_Core)common/src/**/*.kt" Exclude="@(_ClrReplaced)" /><!-- commonClr/ and clrMain/ come from the SDK default glob. -->
     <!-- Tzfile.kt (TZif parser, unused: rules come from TimeZoneInfo) has local inline functions, which kotc rejects. -->
     <KotlinCompile Include="$(_Core)commonKotlin/src/**/*.kt" Exclude="$(_Core)commonKotlin/src/internal/Platform.kt;$(_Core)commonKotlin/src/internal/Tzfile.kt" />
     <DotKtCommon Include="$(_Core)common/src/**/*.kt;commonClr/kotlin/**/*.kt" Exclude="@(_ClrReplaced)" />
