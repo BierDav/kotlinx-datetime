@@ -42,3 +42,17 @@ Workaround in the port: `clr/src/DateTime/commonClr/kotlin/format/` holds copies
 
 Status (14:54): with the workaround `dotnet build src/DateTime/DateTime.ktproj -c Release -m:1` succeeds locally
 (macOS, DotKt 0.9.37, net10.0): bir2cir lowers 70 BIR files and `DotKtX.Kotlinx.DateTime.dll` is emitted.
+
+Next blocker (14:55): `tests/datetime-smoke` (a separate assembly consuming the library) now fails in its own bir2cir:
+
+```
+bir2cir: companionValue survived CLR companion use binding: owner=kotlinx.datetime.OverloadMarker
+semantic=kotlinx.datetime.OverloadMarker.<companion:Companion>
+```
+
+Cause: default arguments `youShallNotPass: OverloadMarker = OverloadMarker.INSTANCE` (`toInstant`,
+`atStartOfDayIn` in core/common/src/TimeZone.kt) read an *internal companion* of another assembly when the
+consumer fills in the default. Likely repro: library `class M private constructor() { internal companion object {
+internal val I = M() } }; fun f(m: M = M.I) {}`, consumer calls `f()`. Not worked around yet; candidate workaround:
+in the smoke test avoid `toInstant(tz)` / `atStartOfDayIn(tz)` with the default, or make the companion public in a
+commonClr copy of OverloadMarker.kt.
