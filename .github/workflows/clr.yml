@@ -60,7 +60,7 @@ jobs:
         if: failure()
         working-directory: clr
         run: |
-          cat build.log smoke*.log 2>/dev/null | grep -E 'error|Unhandled|   at |FAIL|probe|KNOWN' | sed -E 's|/home/runner/work/[^ ]*/clr/||; s|/home/runner/work/[^ ]*/core/|core/|' | sort -u | head -45 | while IFS= read -r line; do echo "::error::$line"; done
+          cat build.log smoke*.log 2>/dev/null | grep -v -E 'warning|Inlining works' | grep -i -E 'error|exception|bir2cir|cir|unsupported|not supported|Unhandled|   at |FAIL' | sed -E 's|/home/runner/work/[^ ]*/clr/||; s|/home/runner/work/[^ ]*/core/|core/|' | sort -u | head -45 | while IFS= read -r line; do echo "::error::$line"; done
 
       - name: Pack
         working-directory: clr
