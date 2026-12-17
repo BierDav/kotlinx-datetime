@@ -50,7 +50,7 @@ jobs:
         run: |
           dotnet build tests/datetime-smoke/datetime-smoke.ktproj -c Release -m:1
           dotnet run --no-build -c Release --project tests/datetime-smoke/datetime-smoke.ktproj | tee smoke.log
-          grep -E 'probe|KNOWN' smoke.log | while IFS= read -r line; do echo "::notice::$line"; done
+          { grep -E 'probe|KNOWN' smoke.log || true; } | while IFS= read -r line; do echo "::notice::$line"; done
           grep -q 'SMOKE PASSED' smoke.log
           # Tizen apps may run with InvariantGlobalization (no ICU): time zones must still resolve from tzdata.
           DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1 TZ=Europe/Vienna dotnet run --no-build -c Release --project tests/datetime-smoke/datetime-smoke.ktproj | tee smoke-invariant.log
