@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)artifacts/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)artifacts/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages/</PackageOutputPath>
+
+    <!-- "DotKtX." + the PascalCase Kotlin root package, as in tmyt/dotktx.compose. -->
+    <DotKtXDateTimeName>DotKtX.Kotlinx.DateTime</DotKtXDateTimeName>
+    <KotlinxDateTimeUpstreamVersion>0.8.0</KotlinxDateTimeUpstreamVersion>
+    <DotKtXDateTimeVersionSuffix Condition="'$(DotKtXDateTimeVersionSuffix)' == ''">dev</DotKtXDateTimeVersionSuffix>
+    <DotKtXDateTimeVersion>$(KotlinxDateTimeUpstreamVersion)-$(DotKtXDateTimeVersionSuffix)</DotKtXDateTimeVersion>
+
+    <KotlinxDateTimeRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</KotlinxDateTimeRoot>
+    <!-- The CLR port of kotlinx.serialization (BierDav/kotlinx.serialization, branch clr/dotkt, directory clr/).
+         CI clones it to artifacts/kotlinx.serialization; override for a local checkout. -->
+    <KotlinxSerializationClrDir Condition="'$(KotlinxSerializationClrDir)' == ''">$(MSBuildThisFileDirectory)artifacts/kotlinx.serialization/clr/</KotlinxSerializationClrDir>
+  </PropertyGroup>
+</Project>

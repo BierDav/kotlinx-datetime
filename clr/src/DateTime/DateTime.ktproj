@@ -1,0 +1,29 @@
+<Project Sdk="DotKt.Sdk.Mpp">
+  <!-- core/common (the expects) is the common source set, compiled unchanged. The CLR fragment is core/commonKotlin
+       (the pure-Kotlin implementation that Native and Wasm/WASI use) plus clrMain. commonKotlin/src/internal/Platform.kt
+       only declares three expects (time zone lookup); DotKt compiles one common + one platform module, so expects in an
+       intermediate source set cannot be actualized there, and clrMain declares those three functions directly. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>$(DotKtXDateTimeName)</AssemblyName>
+    <PackageId>$(DotKtXDateTimeName)</PackageId>
+    <IsPackable>true</IsPackable>
+    <Version>$(DotKtXDateTimeVersion)</Version>
+    <Authors>BierDav,JetBrains</Authors>
+    <Description>CLR port of kotlinx-datetime $(KotlinxDateTimeUpstreamVersion) for DotKt (time zones from System.TimeZoneInfo).</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <DotKtKotcOptions>-Xexpect-actual-classes -opt-in=kotlin.ExperimentalMultiplatform -opt-in=kotlin.time.ExperimentalTime -opt-in=kotlin.contracts.ExperimentalContracts</DotKtKotcOptions>
+    <_Core>$(KotlinxDateTimeRoot)core/</_Core>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <KotlinCompile Include="$(_Core)common/src/**/*.kt" />
+    <KotlinCompile Include="$(_Core)commonKotlin/src/**/*.kt" Exclude="$(_Core)commonKotlin/src/internal/Platform.kt" />
+    <DotKtCommon Include="$(_Core)common/src/**/*.kt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(KotlinxSerializationClrDir)src/Core/Core.ktproj" />
+    <None Include="../../../LICENSE.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
