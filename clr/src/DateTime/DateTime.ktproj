@@ -17,9 +17,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <KotlinCompile Include="$(_Core)common/src/**/*.kt" />
-    <KotlinCompile Include="$(_Core)commonKotlin/src/**/*.kt" Exclude="$(_Core)commonKotlin/src/internal/Platform.kt" />
-    <DotKtCommon Include="$(_Core)common/src/**/*.kt" />
+    <_ClrReplaced Include="$(_Core)common/src/serializers/DateTimeUnitSerializers.kt" />
+    <KotlinCompile Include="$(_Core)common/src/**/*.kt;commonClr/kotlin/**/*.kt" Exclude="@(_ClrReplaced)" />
+    <!-- Tzfile.kt (TZif parser, unused: rules come from TimeZoneInfo) has local inline functions, which kotc rejects. -->
+    <KotlinCompile Include="$(_Core)commonKotlin/src/**/*.kt" Exclude="$(_Core)commonKotlin/src/internal/Platform.kt;$(_Core)commonKotlin/src/internal/Tzfile.kt" />
+    <DotKtCommon Include="$(_Core)common/src/**/*.kt;commonClr/kotlin/**/*.kt" Exclude="@(_ClrReplaced)" />
   </ItemGroup>
 
   <ItemGroup>
